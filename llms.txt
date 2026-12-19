@@ -1,0 +1,12 @@
+# iewgnimeel blog
+
+> Small data-checked posts. Written in Chinese; data files use English field names.
+
+## Posts
+
+- [Zuckerberg 每生一个孩子，Meta 股价就涨？我查了数据](https://iewgnimeel.github.io/zuckerberg-kids-meta-stock/article.md): Meta's 12-month return after each Zuckerberg child's birth, compared with every other start month. Finding: no evidence of a link.
+
+## Data
+
+- [data.json](https://iewgnimeel.github.io/zuckerberg-kids-meta-stock/data.json): births, returns, baseline, analyst targets, sources
+- [prices.csv](https://iewgnimeel.github.io/zuckerberg-kids-meta-stock/prices.csv): META month-end closes since 2012, USD

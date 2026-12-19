@@ -1,0 +1,176 @@
+{
+  "title": "Zuckerberg 每生一个孩子，Meta 股价就涨？我查了数据",
+  "url": "https://iewgnimeel.github.io/zuckerberg-kids-meta-stock/",
+  "as_of": "2026-12-18",
+  "finding": "三次生育后一年股价都涨了，但随便挑一个月买，八成也会涨。",
+  "method": "月末收盘价，美元，未计股息。涨幅从出生当月月末算到 12 个月后的月末。各个起点的一年期互相重叠，所以八成这个比例只描述历史，不代表未来的概率。",
+  "note": "prices.csv: last close of each month; the final row is 2026-12-18, not a month end.",
+  "births": [
+    {
+      "child": "Max",
+      "birth_month": "2015-11",
+      "close_birth_month_end": 104.24,
+      "month_12m_later": "2016-11",
+      "close_12m_later": 118.42,
+      "return_12m": 0.136,
+      "share_of_all_months_with_lower_return": 0.29
+    },
+    {
+      "child": "August",
+      "birth_month": "2017-08",
+      "close_birth_month_end": 171.97,
+      "month_12m_later": "2018-08",
+      "close_12m_later": 175.73,
+      "return_12m": 0.0219,
+      "share_of_all_months_with_lower_return": 0.21
+    },
+    {
+      "child": "Aurelia",
+      "birth_month": "2023-03",
+      "close_birth_month_end": 211.94,
+      "month_12m_later": "2024-03",
+      "close_12m_later": 485.58,
+      "return_12m": 1.2911,
+      "share_of_all_months_with_lower_return": 0.93
+    }
+  ],
+  "announcement": {
+    "event": "fourth child announced, not yet born",
+    "date": "2026-12-10",
+    "close": 649.34
+  },
+  "baseline_12m": {
+    "start_months": 163,
+    "positive": 130,
+    "positive_share": 0.798,
+    "median_return": 0.2959
+  },
+  "analyst_summary": {
+    "analysts": 63,
+    "mean": 841,
+    "low": 685,
+    "high": 1050,
+    "source": "https://stockanalysis.com/stocks/meta/forecast/"
+  },
+  "analyst_targets_secondhand": [
+    {
+      "firm": "Evercore ISI",
+      "analyst": "Mark Mahaney",
+      "rating": "买入",
+      "target_usd": 870,
+      "date": "2026-12-16"
+    },
+    {
+      "firm": "Rosenblatt",
+      "analyst": null,
+      "rating": "买入",
+      "target_usd": 900,
+      "date": "2026-12-16"
+    },
+    {
+      "firm": "Wells Fargo",
+      "analyst": "Ken Gawrelski",
+      "rating": "增持",
+      "target_usd": 900,
+      "date": "2026-12-14"
+    },
+    {
+      "firm": "JPMorgan",
+      "analyst": "Doug Anmuth",
+      "rating": "增持",
+      "target_usd": 775,
+      "date": "2026-12-11"
+    },
+    {
+      "firm": "Jefferies",
+      "analyst": "Brent Thill",
+      "rating": "买入",
+      "target_usd": 875,
+      "date": "2026-12-10"
+    },
+    {
+      "firm": "Citi",
+      "analyst": "Ronald Josey",
+      "rating": "买入",
+      "target_usd": 905,
+      "date": "2026-12-09"
+    },
+    {
+      "firm": "Stifel",
+      "analyst": null,
+      "rating": "买入",
+      "target_usd": 765,
+      "date": "2026-12-07"
+    },
+    {
+      "firm": "Barclays",
+      "analyst": "Ross Sandler",
+      "rating": "买入",
+      "target_usd": 880,
+      "date": "2026-12-03"
+    },
+    {
+      "firm": "Bernstein",
+      "analyst": "Mark Shmulik",
+      "rating": "买入",
+      "target_usd": 850,
+      "date": "2026-11-06"
+    },
+    {
+      "firm": "Goldman Sachs",
+      "analyst": "Eric Sheridan",
+      "rating": "买入",
+      "target_usd": 860,
+      "date": "2026-10-15"
+    },
+    {
+      "firm": "Bank of America",
+      "analyst": "Justin Post",
+      "rating": "买入",
+      "target_usd": 810,
+      "date": "2026-08-31"
+    }
+  ],
+  "sources": [
+    {
+      "name": "股价：Yahoo Finance META 历史数据",
+      "url": "https://finance.yahoo.com/quote/META/history"
+    },
+    {
+      "name": "Meta 2026 年第三季度财报（SEC）",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066700/meta-09302026xexhibit991.htm"
+    },
+    {
+      "name": "三个女儿的出生时间（Yahoo）",
+      "url": "https://ca.news.yahoo.com/mark-zuckerberg-priscilla-chans-children-212036625.html"
+    },
+    {
+      "name": "宣布第四胎（KTVU）",
+      "url": "https://www.ktvu.com/news/mark-zuckerberg-priscilla-chan-expecting-fourth-child"
+    },
+    {
+      "name": "分析师汇总（StockAnalysis）",
+      "url": "https://stockanalysis.com/stocks/meta/forecast/"
+    },
+    {
+      "name": "各机构评级（TipRanks）",
+      "url": "https://www.tipranks.com/stocks/meta/forecast"
+    },
+    {
+      "name": "Wells Fargo 目标价",
+      "url": "https://wisevoter.com/world/us/2026/12/14/wells-fargo-cuts-meta-price-target"
+    },
+    {
+      "name": "JPMorgan 目标价",
+      "url": "https://price-target.com/2026/12/11/180689/"
+    },
+    {
+      "name": "Rosenblatt 目标价",
+      "url": "https://www.gurufocus.com/news/9259345/meta-reiterated-buy-by-rosenblatt-price-target-held-at-900"
+    },
+    {
+      "name": "Goldman Sachs 目标价",
+      "url": "https://themarketperiodical.com/2026/10/15/goldman-sachs-lift-meta-stock/"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zuckerberg 每生一个孩子，Meta 股价就涨？我查了数据</title><meta name="description" content="三次生育后一年股价都涨了，但随便挑一个月买，八成也会涨。"><link rel="canonical" href="https://iewgnimeel.github.io/zuckerberg-kids-meta-stock/">
+<meta property="og:type" content="article"><meta property="og:title" content="Zuckerberg 每生一个孩子，Meta 股价就涨？我查了数据"><meta property="og:description" content="三次生育后一年股价都涨了，但随便挑一个月买，八成也会涨。">
+<meta property="og:url" content="https://iewgnimeel.github.io/zuckerberg-kids-meta-stock/"><meta property="og:image" content="https://iewgnimeel.github.io/zuckerberg-kids-meta-stock/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/markdown" href="article.md"><link rel="alternate" type="application/json" href="data.json">
+<style>
+  :root { color-scheme: light dark; --radius:8px; --font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --background:#fff;--foreground:#1c1c1a;--muted-foreground:#5f5f59;--border:#e3e2dd;--card:#f8f8f5;--popover:#fff;--popover-foreground:#1c1c1a;--chart-1:#2a78d6;--chart-3:#b87400;--success:#147a3d;--warning:#a35a00; }
+  @media (prefers-color-scheme: dark) { :root { --background:#171716;--foreground:#f2f1ec;--muted-foreground:#a9a89f;--border:#383835;--card:#20201e;--popover:#262624;--popover-foreground:#f2f1ec;--chart-1:#3987e5;--chart-3:#e0a11b;--success:#4cc27a;--warning:#eda145; } }
+  body { margin: 0; background: var(--background); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 40px; box-sizing: border-box; font-family: var(--font-sans); color: var(--foreground); }
+  h3 { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+  h4 { font-size: 14px; font-weight: 600; margin: 26px 0 4px; }
+  .sub { font-size: 12px; color: var(--muted-foreground); margin: 0 0 10px; line-height: 1.5; }
+  .chart { position: relative; }
+  svg { width: 100%; height: 420px; display: block; overflow: visible; }
+  .axis text { font-size: 11px; fill: var(--muted-foreground); }
+  .grid line { stroke: var(--border); stroke-width: 1; }
+  .ev line { stroke: var(--chart-3); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .ev text { font-size: 11px; fill: var(--foreground); font-weight: 600; }
+  .ev .d { font-weight: 400; fill: var(--muted-foreground); }
+  .lbl { font-size: 11px; fill: var(--foreground); }
+  .lbl.m { fill: var(--muted-foreground); }
+  .tip { position: absolute; pointer-events: none; background: var(--popover); color: var(--popover-foreground);
+         border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 9px; font-size: 12px;
+         white-space: nowrap; opacity: 0; transition: opacity .1s; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  .tip b { font-size: 13px; }
+  .tip .m { color: var(--muted-foreground); }
+  .key { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted-foreground); margin-top: 6px; }
+  .key span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 18px; height: 0; border-top: 2px solid var(--chart-1); }
+  .sw.dash { border-top: 2px dashed var(--chart-1); }
+  .sw.band { height: 10px; border: none; background: var(--chart-1); opacity: .18; border-radius: 2px; }
+  .sw.ev { border-top: 1.5px dashed var(--chart-3); }
+  .tw { overflow-x: auto; }
+  table { border-collapse: collapse; margin-top: 6px; width: 100%; font-size: 12px; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted-foreground); font-weight: 500; white-space: nowrap; }
+  td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tw table { min-width: 620px; }
+  table.v { table-layout: fixed; min-width: 620px; }
+  table.v td.n { white-space: normal; }
+  table.v col.a { width: 22%; } table.v col.b { width: 15%; } table.v col.c { width: 19%; } table.v col.e { width: 13%; }
+  .tag { display: inline-block; white-space: normal !important; font-size: 11px; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; }
+  .tag.ok { color: var(--success); border-color: var(--success); }
+  .tag.fix { color: var(--warning); border-color: var(--warning); }
+  .tag.one { color: var(--muted-foreground); }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 8px; }
+  .box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; font-size: 12px; line-height: 1.6; }
+  .box b { display: block; font-size: 13px; margin-bottom: 4px; }
+  .box ul { margin: 0; padding-left: 16px; }
+  .note { font-size: 11px; color: var(--muted-foreground); margin-top: 10px; line-height: 1.6; }
+  .src { font-size: 11px; color: var(--muted-foreground); line-height: 1.7; columns: 2 260px; margin-top: 6px; padding-left: 16px; }
+  .src a { color: var(--muted-foreground); }
+
+  .wrap { max-width: 760px; } h1 { font-size: 26px; line-height: 1.35; margin: 12px 0 8px; text-wrap: balance; }
+  h2 { font-size: 18px; margin: 34px 0 8px; } p { font-size: 16px; line-height: 1.8; margin: 10px 0; } p.sub, p.note { font-size: 13px; }
+  table { font-size: 14px; } .tw table { min-width: 0; } @media (max-width: 560px) { table { font-size: 12.5px; } th, td { padding: 6px 4px; } } .src { font-size: 13px; } a { color: var(--chart-1); }
+  .ai { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font-size: 14px; }
+  button { font: inherit; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+  svg { height: 420px; } .card svg { height: 310px; } .card .rest, .card .meta { display: none; } .card .wrap { max-width: none; padding: 8px 20px; } .card h1 { font-size: 24px; margin: 4px 0; }
+</style></head><body><main class="wrap">
+<h1>Zuckerberg 每生一个孩子，Meta 股价就涨？我查了数据</h1><p class="sub meta">数据截至 2026-12-18，不构成投资建议</p><p class="meta">三次生育后的一年，Meta 股价都涨了：+14%、+2%、+129%。听起来像规律，其实不是。</p>
+<div class="chart" id="chart"><svg id="svg" role="img" aria-label="Meta 月末股价，标出三个孩子出生月份和宣布第四胎的时间"></svg><div class="tip" id="tip"></div></div>
+<div class="key"><span><i class="sw"></i>月末收盘价</span><span><i class="sw ev"></i>孩子出生 / 宣布怀孕</span><span><i class="sw dash"></i>分析师平均目标价</span><span><i class="sw band"></i>分析师最低到最高</span></div>
+<div class="rest">
+<div class="tw"><table><thead><tr><th>孩子</th><th>出生月份</th><th>当月月末</th><th>一年后</th><th>涨幅</th></tr></thead><tbody><tr><td>Max</td><td>2015-11</td><td>$104.24</td><td>$118.42</td><td><b>+14%</b></td></tr><tr><td>August</td><td>2017-08</td><td>$171.97</td><td>$175.73</td><td><b>+2%</b></td></tr><tr><td>Aurelia</td><td>2023-03</td><td>$211.94</td><td>$485.58</td><td><b>+129%</b></td></tr><tr><td>随便挑一个月</td><td>163 个起点</td><td>—</td><td>—</td><td><b>中位数 +30%</b></td></tr></tbody></table></div>
+<h2>随便挑一个月会怎样？</h2><p>我把 2012 年上市以来的每个月都当作起点算了一遍，共 163 个。随便挑一个月买，一年后上涨的有 130 个，占 80%，涨幅中位数是 +30%。</p><p>也就是说，三次里有两次还不如随便挑一个月。只有 Aurelia 那次明显更好，因为当时股价刚从 2022 年的暴跌中反弹。</p>
+<h2>为什么会这样</h2><p>Meta 过去十几年大部分时间都在涨，所以几乎拿什么事件去对，都能对出「之后涨了」。三个样本也太少，不能拿来预测第四胎之后的股价。</p>
+<h2>分析师怎么看接下来一年</h2><p>第三方汇总的 63 位分析师，一年目标价平均为 $841，最低 $685，最高 $1,050；12 月 18 日收盘价是 $712.46。下表是我能查到的部分机构，日期有新有旧，都来自二手报道，没有看到研报原文。</p>
+<div class="tw"><table><thead><tr><th>机构</th><th>分析师</th><th>评级</th><th>目标价</th><th>日期</th></tr></thead><tbody><tr><td>Evercore ISI</td><td>Mark Mahaney</td><td>买入</td><td>$870</td><td>2026-12-16</td></tr><tr><td>Rosenblatt</td><td>—</td><td>买入</td><td>$900</td><td>2026-12-16</td></tr><tr><td>Wells Fargo</td><td>Ken Gawrelski</td><td>增持</td><td>$900</td><td>2026-12-14</td></tr><tr><td>JPMorgan</td><td>Doug Anmuth</td><td>增持</td><td>$775</td><td>2026-12-11</td></tr><tr><td>Jefferies</td><td>Brent Thill</td><td>买入</td><td>$875</td><td>2026-12-10</td></tr><tr><td>Citi</td><td>Ronald Josey</td><td>买入</td><td>$905</td><td>2026-12-09</td></tr><tr><td>Stifel</td><td>—</td><td>买入</td><td>$765</td><td>2026-12-07</td></tr><tr><td>Barclays</td><td>Ross Sandler</td><td>买入</td><td>$880</td><td>2026-12-03</td></tr><tr><td>Bernstein</td><td>Mark Shmulik</td><td>买入</td><td>$850</td><td>2026-11-06</td></tr><tr><td>Goldman Sachs</td><td>Eric Sheridan</td><td>买入</td><td>$860</td><td>2026-10-15</td></tr><tr><td>Bank of America</td><td>Justin Post</td><td>买入</td><td>$810</td><td>2026-08-31</td></tr></tbody></table></div><p>Meta 已宣布每股 A/B 类股派发 1 股 C 类股，A 股股价预计会像「1 拆 2」一样大致减半，发放日期未定。到时不能直接拿新股价和这里的数字比较。</p>
+<h2>数据与方法</h2><p>月末收盘价，美元，未计股息。涨幅从出生当月月末算到 12 个月后的月末。各个起点的一年期互相重叠，所以八成这个比例只描述历史，不代表未来的概率。</p>
+<div class="ai"><button id="copy" type="button">复制全文给 AI</button><a href="article.md">Markdown</a><a href="data.json">data.json</a><a href="prices.csv">prices.csv</a><a href="/llms.txt">llms.txt</a><span id="copied" role="status"></span></div>
+<h2>来源</h2><ol class="src"><li><a href="https://finance.yahoo.com/quote/META/history">股价：Yahoo Finance META 历史数据</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066700/meta-09302026xexhibit991.htm">Meta 2026 年第三季度财报（SEC）</a></li><li><a href="https://ca.news.yahoo.com/mark-zuckerberg-priscilla-chans-children-212036625.html">三个女儿的出生时间（Yahoo）</a></li><li><a href="https://www.ktvu.com/news/mark-zuckerberg-priscilla-chan-expecting-fourth-child">宣布第四胎（KTVU）</a></li><li><a href="https://stockanalysis.com/stocks/meta/forecast/">分析师汇总（StockAnalysis）</a></li><li><a href="https://www.tipranks.com/stocks/meta/forecast">各机构评级（TipRanks）</a></li><li><a href="https://wisevoter.com/world/us/2026/12/14/wells-fargo-cuts-meta-price-target">Wells Fargo 目标价</a></li><li><a href="https://price-target.com/2026/12/11/180689/">JPMorgan 目标价</a></li><li><a href="https://www.gurufocus.com/news/9259345/meta-reiterated-buy-by-rosenblatt-price-target-held-at-900">Rosenblatt 目标价</a></li><li><a href="https://themarketperiodical.com/2026/10/15/goldman-sachs-lift-meta-stock/">Goldman Sachs 目标价</a></li></ol>
+</div></main><script>
+const M = [["2012-05-31", 29.6], ["2012-06-29", 31.1], ["2012-07-31", 21.71], ["2012-08-31", 18.06], ["2012-09-28", 21.66], ["2012-10-31", 21.11], ["2012-11-30", 28.0], ["2012-12-31", 26.62], ["2013-01-31", 30.98], ["2013-02-28", 27.25], ["2013-03-28", 25.58], ["2013-04-30", 27.77], ["2013-05-31", 24.35], ["2013-06-28", 24.88], ["2013-07-31", 36.8], ["2013-08-30", 41.29], ["2013-09-30", 50.23], ["2013-10-31", 50.21], ["2013-11-29", 47.01], ["2013-12-31", 54.65], ["2014-01-31", 62.57], ["2014-02-28", 68.46], ["2014-03-31", 60.24], ["2014-04-30", 59.78], ["2014-05-30", 63.3], ["2014-06-30", 67.29], ["2014-07-31", 72.65], ["2014-08-29", 74.82], ["2014-09-30", 79.04], ["2014-10-31", 74.99], ["2014-11-28", 77.7], ["2014-12-31", 78.02], ["2015-01-30", 75.91], ["2015-02-27", 78.97], ["2015-03-31", 82.22], ["2015-04-30", 78.77], ["2015-05-29", 79.19], ["2015-06-30", 85.77], ["2015-07-31", 94.01], ["2015-08-31", 89.43], ["2015-09-30", 89.9], ["2015-10-30", 101.97], ["2015-11-30", 104.24], ["2015-12-31", 104.66], ["2016-01-29", 112.21], ["2016-02-29", 106.92], ["2016-03-31", 114.1], ["2016-04-29", 117.58], ["2016-05-31", 118.81], ["2016-06-30", 114.28], ["2016-07-29", 123.94], ["2016-08-31", 126.12], ["2016-09-30", 128.27], ["2016-10-31", 130.99], ["2016-11-30", 118.42], ["2016-12-30", 115.05], ["2017-01-31", 130.32], ["2017-02-28", 135.54], ["2017-03-31", 142.05], ["2017-04-28", 150.25], ["2017-05-31", 151.46], ["2017-06-30", 150.98], ["2017-07-31", 169.25], ["2017-08-31", 171.97], ["2017-09-29", 170.87], ["2017-10-31", 180.06], ["2017-11-30", 177.18], ["2017-12-29", 176.46], ["2018-01-31", 186.89], ["2018-02-28", 178.32], ["2018-03-29", 159.79], ["2018-04-30", 172.0], ["2018-05-31", 191.78], ["2018-06-29", 194.32], ["2018-07-31", 172.58], ["2018-08-31", 175.73], ["2018-09-28", 164.46], ["2018-10-31", 151.79], ["2018-11-30", 140.61], ["2018-12-31", 131.09], ["2019-01-31", 166.69], ["2019-02-28", 161.45], ["2019-03-29", 166.69], ["2019-04-30", 193.4], ["2019-05-31", 177.47], ["2019-06-28", 193.0], ["2019-07-31", 194.23], ["2019-08-30", 185.67], ["2019-09-30", 178.08], ["2019-10-31", 191.65], ["2019-11-29", 201.64], ["2019-12-31", 205.25], ["2020-01-31", 201.91], ["2020-02-28", 192.47], ["2020-03-31", 166.8], ["2020-04-30", 204.71], ["2020-05-29", 225.09], ["2020-06-30", 227.07], ["2020-07-31", 253.67], ["2020-08-31", 293.2], ["2020-09-30", 261.9], ["2020-10-30", 263.11], ["2020-11-30", 276.97], ["2020-12-31", 273.16], ["2021-01-29", 258.33], ["2021-02-26", 257.62], ["2021-03-31", 294.53], ["2021-04-30", 325.08], ["2021-05-28", 328.73], ["2021-06-30", 347.71], ["2021-07-30", 356.3], ["2021-08-31", 379.38], ["2021-09-30", 339.39], ["2021-10-29", 323.57], ["2021-11-30", 324.46], ["2021-12-31", 336.35], ["2022-01-31", 313.26], ["2022-02-28", 211.03], ["2022-03-31", 222.36], ["2022-04-29", 200.47], ["2022-05-31", 193.64], ["2022-06-30", 161.25], ["2022-07-29", 159.1], ["2022-08-31", 162.93], ["2022-09-30", 135.68], ["2022-10-31", 93.16], ["2022-11-30", 118.1], ["2022-12-30", 120.34], ["2023-01-31", 148.97], ["2023-02-28", 174.94], ["2023-03-31", 211.94], ["2023-04-28", 240.32], ["2023-05-31", 264.72], ["2023-06-30", 286.98], ["2023-07-31", 318.6], ["2023-08-31", 295.89], ["2023-09-29", 300.21], ["2023-10-31", 301.27], ["2023-11-30", 327.15], ["2023-12-29", 353.96], ["2024-01-31", 390.14], ["2024-02-29", 490.13], ["2024-03-28", 485.58], ["2024-04-30", 430.17], ["2024-05-31", 466.83], ["2024-06-28", 504.22], ["2024-07-31", 474.83], ["2024-08-30", 521.31], ["2024-09-30", 572.44], ["2024-10-31", 567.58], ["2024-11-29", 574.32], ["2024-12-31", 585.51], ["2025-01-31", 689.18], ["2025-02-28", 668.2], ["2025-03-31", 576.36], ["2025-04-30", 549.0], ["2025-05-30", 647.49], ["2025-06-30", 738.09], ["2025-07-31", 773.44], ["2025-08-29", 738.7], ["2025-09-30", 734.38], ["2025-10-31", 648.35], ["2025-11-28", 647.95], ["2025-12-31", 660.09], ["2026-01-30", 716.5], ["2026-02-27", 648.18], ["2026-03-31", 572.13], ["2026-04-30", 611.91], ["2026-05-29", 632.51], ["2026-06-30", 563.29], ["2026-07-31", 556.71], ["2026-08-31", 572.34], ["2026-09-30", 725.18], ["2026-10-30", 614.99], ["2026-11-30", 633.47], ["2026-12-18", 712.46]].map(([d, p]) => ({t: new Date(d), p, d}));
+const EV = [{"t": "2015-11-30", "n": "Max", "d": "2015-11", "p": 104.24}, {"t": "2017-08-31", "n": "August", "d": "2017-08", "p": 171.97}, {"t": "2023-03-31", "n": "Aurelia", "d": "2023-03", "p": 211.94}, {"t": "2026-12-10", "n": "第四胎", "d": "2026-12-10", "p": 649.34}].map(e => ({...e, t: new Date(e.t)}));
+const MARK = [
+  {t: new Date("2022-11-03"), p: 88.91, l: "2022 低点 $88.91", dy: 4, a: "end", dx: -8},
+  {t: new Date("2025-08-12"), p: 790.00, l: "最高 $790", dy: -9, a: "end"},
+];
+
+const NOW = 712.46, F = {t0: new Date("2026-12-18"), t1: new Date("2027-12-18"), avg: 841, lo: 685, hi: 1050};
+
+
+const W = Math.max(300, document.getElementById("chart").clientWidth), CARD = location.hash === "#card", H = CARD ? 310 : 420, SM = W < 560, m = {l: 46, r: 14, t: 54, b: 26}, YMAX = 1100;
+const x0 = new Date("2012-04-01").getTime(), x1 = new Date("2028-01-15").getTime();
+const X = t => m.l + (t.getTime() - x0) / (x1 - x0) * (W - m.l - m.r);
+const Y = p => H - m.b - p / YMAX * (H - m.t - m.b);
+const ns = "http://www.w3.org/2000/svg", svg = document.getElementById("svg");
+const el = (tag, a, parent = svg) => { const e = document.createElementNS(ns, tag); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; };
+const txt = (s, a, parent) => { const e = el("text", a, parent); e.textContent = s; return e; };
+
+const g = el("g", {class: "grid"}), ax = el("g", {class: "axis"});
+for (let v = 0; v <= 1000; v += 200) { el("line", {x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v)}, g); txt("$" + v, {x: m.l - 6, y: Y(v) + 4, "text-anchor": "end"}, ax); }
+for (let y = 2013; y <= 2027; y += SM ? 4 : 2) txt(y, {x: X(new Date(y + "-01-01")), y: H - 8, "text-anchor": "middle"}, ax);
+
+el("path", {d: `M${X(F.t0)},${Y(NOW)} L${X(F.t1)},${Y(F.hi)} L${X(F.t1)},${Y(F.lo)} Z`, fill: "var(--chart-1)", opacity: .16});
+el("line", {x1: X(F.t0), y1: Y(NOW), x2: X(F.t1), y2: Y(F.avg), stroke: "var(--chart-1)", "stroke-width": 2, "stroke-dasharray": "5 4"});
+txt("$1,050", {x: X(F.t1), y: Y(F.hi) - 6, "text-anchor": "end", class: "lbl m"});
+txt("$841", {x: X(F.t1) - 2, y: Y(F.avg) - 8, "text-anchor": "end", class: "lbl"});
+txt("$685", {x: X(F.t1) + (SM ? 10 : 0), y: Y(F.lo) + (SM ? 34 : 14), "text-anchor": "end", class: "lbl m"});
+
+EV.forEach((e, i) => {
+  const ge = el("g", {class: "ev"}), x = X(e.t), last = i === 3;
+  el("line", {x1: x, x2: x, y1: m.t - 6, y2: H - m.b}, ge);
+  const left = last || (SM && i !== 1), an = left ? "end" : "start", dx = left ? -4 : 4;
+  txt(SM && last ? "四胎" : e.n, {x: x + dx, y: m.t - 32, "text-anchor": an}, ge);
+  txt(SM ? e.d.slice(0, 4) : e.d.slice(0, 7) + (last ? " 宣布" : ""), {x: x + dx, y: m.t - 18, "text-anchor": an, class: "d"}, ge);
+});
+
+el("path", {d: M.map((p, i) => (i ? "L" : "M") + X(p.t) + "," + Y(p.p)).join(""), fill: "none", stroke: "var(--chart-1)", "stroke-width": 2, "stroke-linejoin": "round"});
+
+EV.forEach((e, i) => {
+  el("circle", {cx: X(e.t), cy: Y(e.p), r: 5, fill: "var(--chart-3)", stroke: "var(--background)", "stroke-width": 2});
+  const last = i === 3; if (last) return;
+  txt("$" + e.p.toFixed(SM ? 0 : 2), {x: X(e.t) + (last || (SM && i === 0) ? -8 : 8), y: Y(e.p) + (last ? 16 : i === 2 ? 14 : -10), "text-anchor": last || (SM && i === 0) ? "end" : "start", class: "lbl"});
+});
+MARK.forEach(k => {
+  el("circle", {cx: X(k.t), cy: Y(k.p), r: 4, fill: "var(--chart-1)", stroke: "var(--background)", "stroke-width": 2});
+  txt(SM ? "$" + Math.round(k.p) : k.l, {x: X(k.t) + (k.dx || 0), y: Y(k.p) + k.dy, "text-anchor": k.a, class: "lbl m"});
+});
+el("circle", {cx: X(F.t0), cy: Y(NOW), r: 4, fill: "var(--chart-1)", stroke: "var(--background)", "stroke-width": 2});
+
+let w0 = innerWidth; addEventListener("resize", () => { if (innerWidth !== w0) location.reload(); });
+const tip = document.getElementById("tip");
+const cross = el("line", {y1: m.t, y2: H - m.b, stroke: "var(--muted-foreground)", "stroke-width": 1, opacity: 0});
+const ring = el("circle", {r: 6, fill: "none", stroke: "var(--foreground)", "stroke-width": 1.5, opacity: 0});
+const hit = el("rect", {x: m.l, y: 0, width: W - m.l - m.r, height: H, fill: "transparent"});
+const pts = M.map(p => ({...p, l: "月末收盘"}))
+  .concat(EV.map(e => ({t: e.t, p: e.p, d: e.d, l: e.n + (e.n === "第四胎" ? "（宣布当天）" : " 出生当月月末"), hl: 1})))
+  .concat(MARK.map(k => ({t: k.t, p: k.p, d: k.t.toISOString().slice(0, 10), l: k.l})))
+  .concat([{t: F.t0, p: NOW, d: "2026-12-18", l: "最新收盘"}, {t: F.t1, p: F.avg, d: "2027-12", l: "分析师平均目标（范围 $685–1,050）"}])
+  .sort((a, b) => a.t - b.t);
+hit.addEventListener("mousemove", ev => {
+  const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) / r.width * W;
+  let best = pts[0];
+  pts.forEach(p => { const dd = Math.abs(X(p.t) - sx) - (p.hl ? 6 : 0); if (dd < Math.abs(X(best.t) - sx) - (best.hl ? 6 : 0)) best = p; });
+  const px = X(best.t), py = Y(best.p);
+  cross.setAttribute("x1", px); cross.setAttribute("x2", px); cross.setAttribute("opacity", .5);
+  ring.setAttribute("cx", px); ring.setAttribute("cy", py); ring.setAttribute("opacity", 1);
+  tip.innerHTML = `<b>$${best.p.toFixed(2)}</b><br>${best.l}<br><span class="m">${best.d}</span>`;
+  tip.style.opacity = 1;
+  const cx = px / W * r.width, cy = py / H * r.height, tw = tip.offsetWidth;
+  tip.style.left = Math.min(Math.max(cx - tw / 2, 0), r.width - tw) + "px";
+  tip.style.top = Math.max(cy - tip.offsetHeight - 12, 0) + "px";
+});
+hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; cross.setAttribute("opacity", 0); ring.setAttribute("opacity", 0); });
+
+if (CARD) document.body.classList.add("card");
+document.getElementById("copy").addEventListener("click", async ev => {
+  const b = ev.currentTarget, out = document.getElementById("copied");
+  try { const r = await fetch("article.md"); if (!r.ok) throw 0; await navigator.clipboard.writeText(await r.text()); out.textContent = "已复制，可以直接粘贴给 AI"; }
+  catch { out.textContent = "没复制成功，请改用旁边的链接"; }
+});</script></body></html>
