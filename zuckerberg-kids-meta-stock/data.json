@@ -39,6 +39,477 @@
     "date": "2026-12-10",
     "close": 649.34
   },
+  "window_scan": {
+    "note": "Return from birth month-end, holding 1 to 42 months; only 2 months beats the all-start median for all three births.",
+    "all_three_up_count": 32,
+    "all_three_beat_median": [
+      2
+    ],
+    "rows": [
+      {
+        "months": 1,
+        "returns": [
+          0.004,
+          -0.0064,
+          0.1339
+        ],
+        "median_all_starts": 0.0181,
+        "all_three_up": false,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 2,
+        "returns": [
+          0.0765,
+          0.047,
+          0.249
+        ],
+        "median_all_starts": 0.0369,
+        "all_three_up": true,
+        "all_three_beat_median": true
+      },
+      {
+        "months": 3,
+        "returns": [
+          0.0257,
+          0.0303,
+          0.3541
+        ],
+        "median_all_starts": 0.054,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 4,
+        "returns": [
+          0.0946,
+          0.0261,
+          0.5033
+        ],
+        "median_all_starts": 0.0862,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 5,
+        "returns": [
+          0.128,
+          0.0868,
+          0.3961
+        ],
+        "median_all_starts": 0.1056,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 6,
+        "returns": [
+          0.1398,
+          0.0369,
+          0.4165
+        ],
+        "median_all_starts": 0.1362,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 7,
+        "returns": [
+          0.0963,
+          -0.0708,
+          0.4215
+        ],
+        "median_all_starts": 0.1608,
+        "all_three_up": false,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 8,
+        "returns": [
+          0.189,
+          0.0002,
+          0.5436
+        ],
+        "median_all_starts": 0.186,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 9,
+        "returns": [
+          0.2099,
+          0.1152,
+          0.6701
+        ],
+        "median_all_starts": 0.2427,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 10,
+        "returns": [
+          0.2305,
+          0.13,
+          0.8408
+        ],
+        "median_all_starts": 0.256,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 11,
+        "returns": [
+          0.2566,
+          0.0035,
+          1.3126
+        ],
+        "median_all_starts": 0.2772,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 12,
+        "returns": [
+          0.136,
+          0.0219,
+          1.2911
+        ],
+        "median_all_starts": 0.2959,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 13,
+        "returns": [
+          0.1037,
+          -0.0437,
+          1.0297
+        ],
+        "median_all_starts": 0.3266,
+        "all_three_up": false,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 14,
+        "returns": [
+          0.2502,
+          -0.1173,
+          1.2027
+        ],
+        "median_all_starts": 0.3504,
+        "all_three_up": false,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 15,
+        "returns": [
+          0.3003,
+          -0.1824,
+          1.3791
+        ],
+        "median_all_starts": 0.3894,
+        "all_three_up": false,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 16,
+        "returns": [
+          0.3627,
+          -0.2377,
+          1.2404
+        ],
+        "median_all_starts": 0.4348,
+        "all_three_up": false,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 17,
+        "returns": [
+          0.4414,
+          -0.0307,
+          1.4597
+        ],
+        "median_all_starts": 0.4545,
+        "all_three_up": false,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 18,
+        "returns": [
+          0.453,
+          -0.0612,
+          1.701
+        ],
+        "median_all_starts": 0.5028,
+        "all_three_up": false,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 19,
+        "returns": [
+          0.4484,
+          -0.0307,
+          1.678
+        ],
+        "median_all_starts": 0.5048,
+        "all_three_up": false,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 20,
+        "returns": [
+          0.6237,
+          0.1246,
+          1.7098
+        ],
+        "median_all_starts": 0.5345,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 21,
+        "returns": [
+          0.6498,
+          0.032,
+          1.7626
+        ],
+        "median_all_starts": 0.6004,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 22,
+        "returns": [
+          0.6392,
+          0.1223,
+          2.2518
+        ],
+        "median_all_starts": 0.6354,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 23,
+        "returns": [
+          0.7274,
+          0.1294,
+          2.1528
+        ],
+        "median_all_starts": 0.6389,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 24,
+        "returns": [
+          0.6997,
+          0.0797,
+          1.7194
+        ],
+        "median_all_starts": 0.6809,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 25,
+        "returns": [
+          0.6928,
+          0.0355,
+          1.5904
+        ],
+        "median_all_starts": 0.6816,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 26,
+        "returns": [
+          0.7929,
+          0.1144,
+          2.0551
+        ],
+        "median_all_starts": 0.7305,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 27,
+        "returns": [
+          0.7107,
+          0.1725,
+          2.4825
+        ],
+        "median_all_starts": 0.7069,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 28,
+        "returns": [
+          0.5329,
+          0.1935,
+          2.6493
+        ],
+        "median_all_starts": 0.6972,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 29,
+        "returns": [
+          0.65,
+          0.1741,
+          2.4854
+        ],
+        "median_all_starts": 0.7317,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 30,
+        "returns": [
+          0.8398,
+          0.1192,
+          2.465
+        ],
+        "median_all_starts": 0.7427,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 31,
+        "returns": [
+          0.8642,
+          -0.0301,
+          2.0591
+        ],
+        "median_all_starts": 0.7543,
+        "all_three_up": false,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 32,
+        "returns": [
+          0.6556,
+          0.1904,
+          2.0572
+        ],
+        "median_all_starts": 0.7958,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 33,
+        "returns": [
+          0.6858,
+          0.3089,
+          2.1145
+        ],
+        "median_all_starts": 0.8207,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 34,
+        "returns": [
+          0.5777,
+          0.3204,
+          2.3807
+        ],
+        "median_all_starts": 0.8544,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 35,
+        "returns": [
+          0.4562,
+          0.4751,
+          2.0583
+        ],
+        "median_all_starts": 0.8539,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 36,
+        "returns": [
+          0.3489,
+          0.7049,
+          1.6995
+        ],
+        "median_all_starts": 0.8793,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 37,
+        "returns": [
+          0.2576,
+          0.5229,
+          1.8872
+        ],
+        "median_all_starts": 0.8911,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 38,
+        "returns": [
+          0.5991,
+          0.53,
+          1.9844
+        ],
+        "median_all_starts": 0.8797,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 39,
+        "returns": [
+          0.5488,
+          0.6106,
+          1.6578
+        ],
+        "median_all_starts": 0.8278,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 40,
+        "returns": [
+          0.5991,
+          0.5884,
+          1.6267
+        ],
+        "median_all_starts": 0.8628,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 41,
+        "returns": [
+          0.8553,
+          0.5022,
+          1.7005
+        ],
+        "median_all_starts": 0.8634,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      },
+      {
+        "months": 42,
+        "returns": [
+          0.7025,
+          0.4981,
+          2.4216
+        ],
+        "median_all_starts": 0.8966,
+        "all_three_up": true,
+        "all_three_beat_median": false
+      }
+    ]
+  },
   "baseline_12m": {
     "start_months": 163,
     "positive": 130,
